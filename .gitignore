@@ -1,7 +1,8 @@
+.local/
 .cache/
-node_modules/
-manager-test.exe
 dist/
-install-status.txt
-update-on-exit.ps1
-*.png
+node_modules/
+/agui
+/agui.exe
+/manager-test.exe
+.DS_Store

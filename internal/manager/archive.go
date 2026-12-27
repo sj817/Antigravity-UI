@@ -1,4 +1,4 @@
-package main
+package manager
 
 import (
 	"bytes"
@@ -14,7 +14,7 @@ import (
 	"strings"
 )
 
-//go:embed ui.js
+//go:embed patch/ui.js
 var ui string
 
 const marker = "/* ag-ui:managed-v1 */"

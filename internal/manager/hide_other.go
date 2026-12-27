@@ -1,6 +1,6 @@
 //go:build !windows
 
-package main
+package manager
 
 import "os/exec"
 

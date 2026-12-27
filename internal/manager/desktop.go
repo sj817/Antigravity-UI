@@ -1,4 +1,4 @@
-package main
+package manager
 
 import (
 	_ "embed"
@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-//go:embed desktop.cjs
+//go:embed patch/desktop.cjs
 var desktop string
 var managerFile = sync.OnceValues(func() ([]byte, error) {
 	exe, e := os.Executable()

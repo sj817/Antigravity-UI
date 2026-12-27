@@ -6,15 +6,19 @@ import (
 	"debug/macho"
 	"debug/pe"
 	"io"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
 
 func TestPackages(t *testing.T) {
-	if !exists("dist/AG-UI-windows-amd64.exe") {
+	dist := filepath.Join("..", "..", "dist")
+	exe := filepath.Join(dist, "AG-UI-windows-amd64.exe")
+	if _, err := os.Stat(exe); os.IsNotExist(err) {
 		t.Skip("Build artifacts first")
 	}
-	w, e := pe.Open("dist/AG-UI-windows-amd64.exe")
+	w, e := pe.Open(exe)
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -23,7 +27,7 @@ func TestPackages(t *testing.T) {
 		t.Fatal("unexpected Windows binary")
 	}
 	for arch, cpu := range map[string]macho.Cpu{"arm64": macho.CpuArm64, "amd64": macho.CpuAmd64} {
-		z, e := zip.OpenReader("dist/AG-UI-macOS-" + arch + ".zip")
+		z, e := zip.OpenReader(filepath.Join(dist, "AG-UI-macOS-"+arch+".zip"))
 		if e != nil {
 			t.Fatal(e)
 		}
@@ -47,7 +51,7 @@ func TestPackages(t *testing.T) {
 				if e != nil {
 					t.Fatal(e)
 				}
-				executable = m.Cpu == cpu && f.Mode().Perm()&0111 == 0111 && bytes.Contains(b, []byte(marker))
+				executable = m.Cpu == cpu && f.Mode().Perm()&0111 == 0111 && bytes.Contains(b, []byte("/* ag-ui:managed-v1 */"))
 			}
 		}
 		if !plist || !executable {

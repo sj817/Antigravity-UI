@@ -1,6 +1,13 @@
 {
   "name": "ag-ui-manager-tests",
   "private": true,
-  "scripts": {"test":"node test.cjs && node react-test.cjs","test:manager":"node manager-test.cjs"},
-  "devDependencies":{"playwright":"^1.55.0","react":"18.3.1","react-dom":"18.3.1"}
+  "scripts": {
+    "test": "node tests/links.test.cjs && node tests/sidebar.test.cjs",
+    "test:manager": "node tests/manager.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
 }
