@@ -1,0 +1,7 @@
+.cache/
+node_modules/
+manager-test.exe
+dist/
+install-status.txt
+update-on-exit.ps1
+*.png
