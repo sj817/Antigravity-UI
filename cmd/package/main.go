@@ -21,8 +21,8 @@ const plist = `<?xml version="1.0" encoding="UTF-8"?>
 <key>CFBundleExecutable</key><string>ag-ui</string>
 <key>CFBundleIdentifier</key><string>local.agui.manager</string>
 <key>CFBundleName</key><string>Antigravity UI Manager</string>
-<key>CFBundleVersion</key><string>1</string>
-<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleShortVersionString</key><string>1.1.0</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSUIElement</key><true/>
 </dict></plist>`

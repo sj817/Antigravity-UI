@@ -5,12 +5,12 @@
 | 位置 | 用途 |
 | --- | --- |
 | `main.go` | 管理器命令行入口 |
-| `internal/manager/` | 应用发现、安装、备份还原、本地服务和 Go 测试 |
-| `internal/manager/patch/` | 桌面主进程和界面补丁、图标许可 |
+| `internal/manager/` | 应用发现、安装、一键升级、模型路由守卫钩子引擎、备份还原、本地服务和 Go 测试 |
+| `internal/manager/patch/` | 桌面主进程和界面补丁、Lucide 与 Model Routing Guard 许可 |
 | `internal/manager/web/` | 独立管理器页面 |
 | `cmd/package/` | 跨平台打包工具和产物测试 |
-| `tests/` | Playwright 界面和安装流程测试 |
-| `install.ps1` | Windows 公开脚本入口，发布时同步更新版本和摘要 |
+| `tests/` | Playwright 界面、路由守卫进程级自检和安装流程测试 |
+| `install.ps1` | Windows 公开脚本入口（支持 `-Upgrade` 一键升级），发布时同步更新版本和摘要 |
 
 ## 本地运行
 
@@ -23,7 +23,7 @@ go run .
 
 管理页仅监听本机回环地址。点击「退出管理器」可结束服务，运行 30 分钟后自动结束。
 
-命令行安装使用 `go run . -app "<应用目录>" -action install`，卸载将动作改为 `remove`。应用运行时，命令行会停止操作。
+命令行安装使用 `go run . -app "<应用目录>" -action install`，旧版一键升级使用 `go run . -action upgrade -wait`，卸载将动作改为 `remove`；只读审计历史会话的 Helium 暴露记录可使用 `go run . -action scan-helium --only-helium`（支持 `--since`、`--json`、`--full-ids`）。未加 `-wait` 且应用仍在运行时，命令行会停止操作。
 
 ## 构建和测试
 

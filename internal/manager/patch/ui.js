@@ -11,7 +11,9 @@ function agUi(){
   const css=make('style','',`
     .agu-settings-patch{flex:none;margin:6px 12px 10px;padding:10px 4px 0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);font:12px/18px "Segoe UI",sans-serif}
     .agu-settings-patch span{opacity:.65}
-    #agu-remove{display:flex;align-items:center;gap:8px;width:100%;color:inherit;background:transparent;padding:7px 8px;margin:4px -8px;border:0;border-radius:8px;cursor:pointer;font:13px/18px "Segoe UI",sans-serif}
+    #agu-guard,#agu-remove{display:flex;align-items:center;gap:8px;width:100%;color:inherit;background:transparent;padding:7px 8px;margin:4px -8px;border:0;border-radius:8px;cursor:pointer;font:13px/18px "Segoe UI",sans-serif}
+    #agu-guard:hover,#agu-guard:focus-visible{background:color-mix(in srgb,currentColor 8%,transparent)}
+    #agu-guard b{margin-left:auto;font-weight:500;font-size:12px;opacity:.76}
     #agu-remove:hover,#agu-remove:focus-visible{color:#d04738;background:#d0473812}
     .agu-btn,.agu-item,.agu-row,.agu-head{font:inherit;color:inherit;display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer;border:0;background:transparent;border-radius:7px}
     .agu-btn{flex:none;justify-content:center;width:26px;height:26px;border-radius:50%;-webkit-app-region:no-drag}
@@ -458,12 +460,19 @@ function agUi(){
     const sidebar=test('settings-sidebar')
     if(!sidebar||sidebar.querySelector('#agu-remove'))return
     const box=make('div','agu-settings-patch')
+    const guard=make('button','','模型路由守卫')
+    guard.type='button'
+    guard.id='agu-guard'
+    guard.title='拦截静默回退至 Helium，点击切换 Neon (High) / Neon (XHigh) / 暂停'
+    guard.setAttribute('aria-label','切换模型路由守卫档位')
+    guard.insertAdjacentHTML('afterbegin','<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>')
+    guard.append(make('b','',document.documentElement.dataset.aguGuard||'Neon (High)'))
     const remove=make('button','','一键卸载')
     remove.type='button'
     remove.id='agu-remove'
     remove.setAttribute('aria-label','一键卸载 Antigravity UI 界面补丁')
     remove.insertAdjacentHTML('afterbegin','<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>')
-    box.append(make('span','','Antigravity UI · 界面补丁'),remove)
+    box.append(make('span','','Antigravity UI · 界面补丁'),guard,remove)
     sidebar.append(box)
   }
   function mount(){

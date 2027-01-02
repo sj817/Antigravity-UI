@@ -112,6 +112,10 @@ func (a *archive) verify() error {
 	}
 	return walk(a.index)
 }
+func (a *archive) isPatched() bool {
+	old, e := a.read(a.preload)
+	return e == nil && (bytes.Contains(old, []byte("function agUi(")) || bytes.Contains(old, []byte(marker)))
+}
 func (a *archive) patch() ([]byte, error) {
 	old, e := a.read(a.preload)
 	if e != nil {
@@ -122,13 +126,14 @@ func (a *archive) patch() ([]byte, error) {
 			return nil, errors.New("预加载接口变化，已停止以保护原版")
 		}
 	}
-	if bytes.Contains(old, []byte("function agUi(")) || bytes.Contains(old, []byte(marker)) {
+	if a.isPatched() {
 		return nil, errors.New("已有补丁，未找到可验证的原版备份")
 	}
 	if e = a.verify(); e != nil {
 		return nil, e
 	}
-	code := append(bytes.Clone(old), []byte("\n;"+marker+"\nif(!isRemoteWindow && process.isMainFrame && location.hostname==='127.0.0.1'){\n window.addEventListener('click',e=>{if(e.isTrusted&&e.target?.closest?.('[data-testid=settings-sidebar] #agu-remove')){e.preventDefault();e.stopImmediatePropagation();void electron_1.ipcRenderer.invoke('ag-ui:remove')}},true);\n window.addEventListener('DOMContentLoaded',()=>{try{electron_1.contextBridge.executeInMainWorld({func: "+ui+" });}catch(error){console.warn('AG UI',error)}},{once:true})\n}\n")...)
+	preloadHook := "\n;" + marker + "\nif(!isRemoteWindow && process.isMainFrame && location.hostname==='127.0.0.1'){\n const syncGuard=mode=>electron_1.ipcRenderer.invoke('ag-ui:guard',mode).then(s=>{if(!s?.label)return;document.documentElement.dataset.aguGuard=s.label;const b=document.querySelector('[data-testid=settings-sidebar] #agu-guard b');if(b)b.textContent=s.label}).catch(()=>{});\n window.addEventListener('click',e=>{if(!e.isTrusted)return;if(e.target?.closest?.('[data-testid=settings-sidebar] #agu-guard')){e.preventDefault();e.stopImmediatePropagation();void syncGuard('cycle')}else if(e.target?.closest?.('[data-testid=settings-sidebar] #agu-remove')){e.preventDefault();e.stopImmediatePropagation();void electron_1.ipcRenderer.invoke('ag-ui:remove')}},true);\n window.addEventListener('DOMContentLoaded',()=>{void syncGuard('status');try{electron_1.contextBridge.executeInMainWorld({func: " + ui + " });}catch(error){console.warn('AG UI',error)}},{once:true})\n}\n"
+	code := append(bytes.Clone(old), []byte(preloadHook)...)
 	mainEntry := entry(a.index, "dist/main.js")
 	mainCode, e := a.read(mainEntry)
 	if e != nil {

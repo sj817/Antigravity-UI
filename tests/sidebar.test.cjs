@@ -371,8 +371,9 @@ const moduleDir = (name) => require('path').dirname(require.resolve(name + '/pac
     })
     await p.locator('#agu-remove').waitFor()
     await p.waitForTimeout(1150)
+    assert.equal(await p.locator('[data-testid="settings-sidebar"] #agu-guard').count(), 1)
     assert.equal(await p.locator('[data-testid="settings-sidebar"] #agu-remove').count(), 1)
-    console.log('PASS settings uninstall entry')
+    console.log('PASS settings guard & uninstall entries')
     console.log(
       'PASS React native callbacks, non-mounted conversation, submenus, group toggle, quota card, link spacing',
     )

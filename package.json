@@ -2,7 +2,7 @@
   "name": "ag-ui-manager-tests",
   "private": true,
   "scripts": {
-    "test": "node tests/links.test.cjs && node tests/sidebar.test.cjs",
+    "test": "node tests/links.test.cjs && node tests/sidebar.test.cjs && node tests/guard.test.cjs",
     "test:manager": "node tests/manager.test.cjs"
   },
   "devDependencies": {
